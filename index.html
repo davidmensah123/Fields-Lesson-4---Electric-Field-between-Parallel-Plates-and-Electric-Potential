@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Field between Parallel Plates &amp; Electric Potential</title>
+    <!-- Tailwind CSS for premium responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for high-quality mathematical typesetting -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #030712;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+            box-shadow: inset 0 4px 30px rgba(0, 0, 0, 0.8);
+        }
+        .derivation-block {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        /* Custom range sliders matching deep space theme */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #1e293b;
+            height: 6px;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #6366f1;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #4f46e5;
+            transform: scale(1.15);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 99px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Header Section -->
+    <header class="bg-slate-950 text-white py-16 px-6 border-b border-indigo-950 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-950/40 via-slate-950/80 to-slate-950 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-200 to-cyan-300">
+                Electric Field between Parallel Plates &amp; Electric Potential
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/50 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Parallel Plates</span>
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/50 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Electric Potential</span>
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/50 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Teledeltos 2D Mapping</span>
+                <span class="bg-indigo-950/80 text-indigo-300 border border-indigo-900/50 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Stored Charge Experiment</span>
+            </div>
+            <div class="bg-indigo-950/20 p-6 rounded-2xl border border-indigo-900/40 backdrop-blur-md">
+                <div class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-1">IB / AQA / OCR / EDEXCEL Physics</div>
+                <h2 class="text-xl font-semibold mb-2 text-indigo-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1.5 text-slate-300 text-sm font-light">
+                    <li>Describe the structure and properties of the uniform electric field between two parallel charged plates.</li>
+                    <li>Explain the physical meaning of electric potential and derive work done relations in conservative fields.</li>
+                    <li>Verify electrostatic parameters experimentally using Teledeltos paper and Coulombmeters.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Section 1: Nature of Science -->
+        <section class="prose prose-invert max-w-none bg-slate-900/30 p-8 rounded-2xl border border-indigo-950 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-950/15 rounded-full -mr-12 -mt-12 pointer-events-none opacity-50"></div>
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-950 pb-2 text-indigo-200">Nature of Science</h2>
+            <p class="italic text-slate-300 leading-relaxed text-sm md:text-base font-light">
+                "Just like a football or rugby field where there is a lot of force generated because the players kick or throw the ball around, the fundamental fields – gravitational, electric and magnetic – also exert force on objects. Our experience with these fields can be strong or subtle. Our understanding of these fields has improved with the use of diagrams. The acceptance of the field concept means acceptance of **action at a distance**. One object can influence another without the need for contact between them. The paradigm shift from one world view to another is difficult. It took a significant effort in the history of science and demands a leap in conceptual understanding from physicists."
+            </p>
+            
+            <!-- Beautiful Wave Field Simulation SVG representing potential mapping -->
+            <div class="mt-6 flex flex-col items-center">
+                <span class="text-xs text-slate-500 font-mono mb-2">Visualizing Action-At-A-Distance Space Warp</span>
+                <svg id="field-warp-svg" viewBox="0 0 600 150" class="w-full bg-slate-950 border border-slate-900 rounded-xl max-h-[150px] shadow-inner">
+                    <!-- Warp grid lines animated in CSS/JS -->
+                    <path id="warp-grid" d="" stroke="#4f46e5" stroke-width="0.75" fill="none" opacity="0.6"/>
+                    <circle cx="300" cy="75" r="8" fill="#06b6d4" filter="drop-shadow(0px 0px 8px #06b6d4)" />
+                    <text x="300" y="60" fill="#06b6d4" font-size="10" font-family="monospace" text-anchor="middle">q</text>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Section 2: Electric Field between Parallel Plates -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-950 pb-2 text-indigo-200">1. Fields &amp; Stored Charge in Parallel Plates</h2>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                When two parallel conducting plates of Area \(A\) separated by distance \(d\) are connected to a potential difference \(V\), a **uniform electric field** is established between them. The field lines are straight, parallel, and equally spaced, pointing from the positive to the negative plate.
+                $$E = \frac{V}{d}$$
+                The electric field is also related to the surface charge density \(\sigma = Q/A\) and the permittivity of the medium \(\varepsilon\):
+                $$E = \frac{\sigma}{\varepsilon} = \frac{Q}{\varepsilon A}$$
+                Equating both expressions gives the fundamental relation for stored charge \(Q\) on the plates:
+                $$Q = \frac{\varepsilon V A}{d}$$
+                where \(\varepsilon = \varepsilon_0 \approx 8.854 \times 10^{-12} \text{ m}^{-3}\text{kg}^{-1}\text{s}^4\text{A}^2\) in a vacuum. Note that each plate contributes exactly half the field: close to each plate, the field strength is \(\frac{\sigma}{2\varepsilon}\).
+            </p>
+
+            <div class="bg-slate-900/60 p-6 rounded-2xl border border-indigo-950 relative overflow-hidden my-6">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-500/5 rounded-full blur-xl pointer-events-none"></div>
+                <h3 class="text-base font-bold text-indigo-300 mb-3 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 00-2 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                    Derivation of the Formula \(E = \frac{V}{d}\)
+                </h3>
+                <p class="text-xs md:text-sm text-slate-300 mb-4 leading-relaxed">
+                    By combining classical mechanics with electrostatic definitions, we can derive the relationship between field strength (\(E\)), potential (\(V\)), and distance (\(d\)) inside a uniform field from first principles:
+                </p>
+                <div class="space-y-3 font-mono text-[11px] md:text-xs bg-slate-950/80 p-4 rounded-xl border border-indigo-950/80 leading-relaxed text-slate-300">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-indigo-950/30 pb-2">
+                        <span class="text-indigo-400 font-bold">1. Force on a Charge in an Electric Field:</span>
+                        <span>\(E = \frac{F}{q} \implies F = qE\)</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-indigo-950/30 py-2">
+                        <span class="text-indigo-400 font-bold">2. Definition of Electric Potential Difference:</span>
+                        <span>\(V = \frac{W}{q} \implies W = qV\)</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-indigo-950/30 py-2">
+                        <span class="text-indigo-400 font-bold">3. Mechanical Work Done Over Distance:</span>
+                        <span>\(W = F \cdot d\)</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-indigo-950/30 py-2">
+                        <span class="text-indigo-400 font-bold">4. Substitute Step 1 and Step 2 into Step 3:</span>
+                        <span>\(qV = (qE) \cdot d\)</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between pt-2 text-emerald-400 font-bold">
+                        <span>5. Divide both sides by charge \(q\):</span>
+                        <span>\(V = E \cdot d \implies E = \frac{V}{d}\)</span>
+                    </div>
+                </div>
+                <p class="text-[10px] text-slate-400 mt-3 italic">
+                    Note: This relationship is exactly true inside uniform parallel plates because the field strength \(E\) is constant at all points, meaning the electrostatic force \(F\) remains constant throughout the entire distance \(d\).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900/10 p-4 rounded-xl border border-indigo-950/40 text-xs">
+                <div class="space-y-2">
+                    <h4 class="font-bold text-indigo-300">The Foil Deflector Investigation</h4>
+                    <p class="text-slate-400 font-light">
+                        A thin strip of gold foil suspended between parallel plates serves as a field detector. Because the field is uniform, the electrostatic force \(F = qE\) is constant anywhere in the core region, resulting in a constant angle of deflection. Near the outer boundaries, the field lines flare outward—proving the **edge effect** (fringing fields).
+                    </p>
+                </div>
+                <div class="flex items-center justify-center">
+                    <!-- Inline SVG representing gold foil plate experiment -->
+                    <svg viewBox="0 0 260 130" class="w-full max-w-[240px] bg-slate-950 rounded-xl p-2 border border-slate-900">
+                        <line x1="40" y1="15" x2="220" y2="15" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="40" y1="115" x2="220" y2="115" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"/>
+                        <text x="230" y="20" fill="#ef4444" font-size="10" font-weight="bold">+</text>
+                        <text x="230" y="120" fill="#3b82f6" font-weight="bold" font-size="10">-</text>
+                        <!-- Field Lines -->
+                        <line x1="60" y1="20" x2="60" y2="110" stroke="#818cf8" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="100" y1="20" x2="100" y2="110" stroke="#818cf8" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="140" y1="20" x2="140" y2="110" stroke="#818cf8" stroke-width="1" stroke-dasharray="2,2"/>
+                        <line x1="180" y1="20" x2="180" y2="110" stroke="#818cf8" stroke-width="1" stroke-dasharray="2,2"/>
+                        <!-- Gold foil detector suspended -->
+                        <line x1="130" y1="15" x2="130" y2="50" stroke="#eab308" stroke-width="1.5"/>
+                        <line x1="130" y1="50" x2="110" y2="90" stroke="#eab308" stroke-width="2.5" id="vector-foil"/>
+                        <circle cx="110" cy="90" r="4.5" fill="#facc15"/>
+                        <text x="142" y="45" fill="#eab308" font-size="8" font-family="monospace">Deflected Foil</text>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Simulation B: High Voltage Coulombmeter Laboratory -->
+            <div class="space-y-4 pt-4">
+                <h3 class="font-bold text-xl text-indigo-300">Simulation B: Parallel Plate Stored Charge Virtual Lab</h3>
+                <p class="text-sm text-slate-400">
+                    Investigate how stored charge \(Q\) scales against applied voltage, surface area, and plate gap distance. Use the sliders to configure the apparatus. Click <strong>"Record Experimental Data"</strong> to plot live coordinates onto the multi-tab proportional graph.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left: Balance Canvas -->
+                    <div class="canvas-container h-[290px] lg:col-span-7">
+                        <canvas id="canvas-stored-charge" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- Right Controls Panel -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-indigo-950/80 flex flex-col justify-between space-y-4 lg:col-span-5 text-xs h-[290px]">
+                        <div class="space-y-2.5">
+                            <span class="text-indigo-200 font-bold block text-sm border-b border-indigo-950 pb-1">Lab Settings</span>
+                            
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-0.5 flex justify-between">
+                                    <span>Applied Voltage (\(V\)):</span>
+                                    <span id="lbl-plate-v" class="text-indigo-400 font-bold">2.50 kV</span>
+                                </label>
+                                <input type="range" id="slider-plate-v" min="500" max="5000" step="100" value="2500" class="w-full" oninput="updatePlateParams()">
+                            </div>
+
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-0.5 flex justify-between">
+                                    <span>Plate Area (\(A\)):</span>
+                                    <span id="lbl-plate-a" class="text-indigo-400 font-bold">300 cm²</span>
+                                </label>
+                                <input type="range" id="slider-plate-a" min="100" max="500" step="10" value="300" class="w-full" oninput="updatePlateParams()">
+                            </div>
+
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-0.5 flex justify-between">
+                                    <span>Plate Separation (\(d\)):</span>
+                                    <span id="lbl-plate-d" class="text-cyan-400 font-bold">2.5 cm</span>
+                                </label>
+                                <input type="range" id="slider-plate-d" min="10" max="50" step="1" value="25" class="w-full" oninput="updatePlateParams()">
+                            </div>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="recordPlatePoint()" class="w-1/2 py-2 bg-indigo-950 text-indigo-300 border border-indigo-900/50 hover:bg-indigo-900/80 font-bold rounded-lg transition-all text-center">
+                                Record Point
+                            </button>
+                            <button onclick="clearPlateData()" class="w-1/2 py-2 bg-slate-950 hover:bg-slate-900 text-red-400 border border-red-950/40 font-bold rounded-lg transition-all text-center">
+                                Clear Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Graphing Panel -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Left: Tabbed Proportional Plots -->
+                    <div class="lg:col-span-7 bg-slate-900/30 p-5 rounded-2xl border border-indigo-950 relative flex flex-col justify-between h-[300px]">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider block">Real-time Proportional Graphing</span>
+                            <div class="flex bg-slate-950 rounded-lg p-0.5 border border-indigo-950/50 text-[10px]">
+                                <button id="btn-tab-v" onclick="switchGraphTab('v')" class="px-2 py-1 rounded bg-indigo-600 text-white font-bold transition">Q vs V</button>
+                                <button id="btn-tab-a" onclick="switchGraphTab('a')" class="px-2 py-1 rounded text-slate-400 transition">Q vs A</button>
+                                <button id="btn-tab-d" onclick="switchGraphTab('d')" class="px-2 py-1 rounded text-slate-400 transition">Q vs 1/d</button>
+                            </div>
+                        </div>
+                        <div class="canvas-container flex-grow h-[200px]">
+                            <canvas id="canvas-plate-graph" class="w-full h-full block"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Right: Captured Log Panel -->
+                    <div class="lg:col-span-5 bg-slate-900/40 p-5 rounded-2xl border border-indigo-950 flex flex-col justify-between space-y-4 h-[300px] text-xs">
+                        <span class="text-xs font-bold text-slate-300 uppercase tracking-wider block border-b border-indigo-950 pb-1">Lab Readings Logs</span>
+                        <div class="flex-grow overflow-y-auto max-h-[150px] border border-indigo-950/40 rounded-xl bg-slate-950 custom-scrollbar">
+                            <table class="w-full text-center text-[10px] font-mono leading-normal text-slate-300">
+                                <thead class="bg-indigo-950/30 text-indigo-400 border-b border-indigo-950">
+                                    <tr>
+                                        <th class="py-2 px-1">V (kV)</th>
+                                        <th class="py-2 px-1">A (cm²)</th>
+                                        <th class="py-2 px-1">d (cm)</th>
+                                        <th class="py-2 px-1">Q (nC)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-plate-body" class="divide-y divide-indigo-950/10">
+                                    <tr class="placeholder-plate-row"><td colspan="4" class="py-8 text-slate-500 italic text-center">No recorded points yet. Change values and click "Record Point".</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="bg-slate-950 border border-indigo-950/60 p-3 rounded-xl space-y-1.5 font-mono text-[10px] leading-relaxed">
+                            <div class="flex justify-between"><span>Permittivity \(\varepsilon_0\):</span> <span class="font-bold text-slate-400">8.854 × 10⁻¹² F m⁻¹</span></div>
+                            <div class="flex justify-between"><span>Current Field \(E\):</span> <span id="lbl-calc-e" class="font-bold text-indigo-400">-- V m⁻¹</span></div>
+                            <div class="flex justify-between"><span>Calculated Charge \(Q\):</span> <span id="lbl-calc-q" class="font-bold text-cyan-400">-- nC</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Potential and the Teledeltos Experiment -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-950 pb-2 text-indigo-200">2. Potential &amp; Two-Dimensional Mapping</h2>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                An **electric potential (\(V\))** is defined as:
+                <em class="block text-indigo-300 my-2 text-center text-sm font-semibold">"The work done per unit positive charge in bringing a small positive test charge from infinity to that point."</em>
+                Equipotential lines represent coordinates of identical potential energy. No work is done when a charge moves along an equipotential path because \(\Delta V = 0\), which requires \(W = q\Delta V = 0\). 
+                Consequently, **equipotential lines and field lines must always intersect perpendicularly at \(90^\circ\)**. If they did not intersect perpendicularly, there would be a component of the electric field along the equipotential surface, which would require work to move a charge along it.
+            </p>
+
+            <div class="bg-indigo-950/10 p-5 rounded-2xl border border-indigo-950/60 space-y-3 text-xs leading-relaxed">
+                <span class="bg-indigo-900/50 text-indigo-300 font-bold px-2 py-0.5 rounded text-[10px] uppercase">Classical Laboratory Setup: Teledeltos Graphite Mapping</span>
+                <p class="text-slate-400">
+                    To map potentials in two dimensions, we use **Teledeltos paper** (a uniform graphite-coated resistive sheet). 
+                    Parallel copper foil electrodes are clamped to opposite sides of the sheet and connected to a \(6.0\text{ V}\) DC potential. 
+                    Pressing a flying lead probe connected to a high-resistance digital voltmeter onto the paper allows students to discover and mark coordinates reading exactly \(1.5\text{ V}\), \(3.0\text{ V}\), and \(4.5\text{ V}\). 
+                    Connecting these coordinate dots reveals linear equipotential profiles within parallel plates, coaxial circular traces in ring configurations, or hyperbolic curves near isolated point charges.
+                </p>
+            </div>
+
+            <!-- Simulation A: Virtual Teledeltos 2D Mapping Lab -->
+            <div class="space-y-4 pt-4">
+                <h3 class="font-bold text-xl text-indigo-300">Simulation A: Interactive 2D Equipotential Mapping Canvas</h3>
+                <p class="text-sm text-slate-400">
+                    Select an electrode configuration and **click/drag the Voltmeter probe** around the graphite field coordinates. Toggle **"Show Equipotentials"** to plot labeled potential traces, demonstrating how equipotential contours slice through radial or parallel field vectors at exactly \(90^\circ\).
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left: Interactive Teledeltos Canvas -->
+                    <div class="canvas-container h-[300px] lg:col-span-7">
+                        <canvas id="canvas-teledeltos" class="w-full h-full block cursor-crosshair"></canvas>
+                        <!-- Floating custom styled digital voltmeter overlay -->
+                        <div class="absolute top-3 left-3 bg-slate-900/90 border border-indigo-500/30 p-2.5 rounded-lg flex items-center gap-3 font-mono text-[10px] text-slate-300 backdrop-blur-sm">
+                            <div class="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse"></div>
+                            <div>
+                                <span class="block text-[8px] text-slate-500 font-bold uppercase tracking-wider">PROBE READING</span>
+                                <span id="voltmeter-val" class="text-xs font-bold text-indigo-300">3.00 V</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Controls Panel -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-indigo-950 flex flex-col justify-between space-y-4 lg:col-span-5 text-xs h-[300px]">
+                        <div class="space-y-3">
+                            <span class="text-indigo-200 font-bold block text-sm border-b border-indigo-950 pb-1.5">Electrode Array &amp; Map Settings</span>
+                            
+                            <div class="space-y-1">
+                                <label class="block text-slate-400 font-semibold mb-1">Select Array Geometry:</label>
+                                <div class="grid grid-cols-1 gap-1.5">
+                                    <button onclick="setTeledeltosArrangement('plates')" id="btn-arr-plates" class="py-1.5 px-3 text-left rounded-lg bg-indigo-600 text-white font-bold border border-indigo-500/30 transition">
+                                        Parallel Metal Plates
+                                    </button>
+                                    <button onclick="setTeledeltosArrangement('point-ring')" id="btn-arr-ring" class="py-1.5 px-3 text-left rounded-lg bg-slate-950 hover:bg-slate-900 text-slate-400 border border-indigo-950/30 transition">
+                                        Point Charge to Outer Shield Ring
+                                    </button>
+                                    <button onclick="setTeledeltosArrangement('dipole')" id="btn-arr-dipole" class="py-1.5 px-3 text-left rounded-lg bg-slate-950 hover:bg-slate-900 text-slate-400 border border-indigo-950/30 transition">
+                                        Two Opposite Point Charges
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col gap-2 pt-1 border-t border-indigo-950/40">
+                                <label class="flex items-center gap-2 cursor-pointer select-none">
+                                    <input type="checkbox" id="chk-show-equi" checked onchange="drawTeledeltos()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-indigo-950 bg-slate-950">
+                                    <span class="text-slate-300 font-semibold">Highlight Equipotential Traces</span>
+                                </label>
+                                <label class="flex items-center gap-2 cursor-pointer select-none">
+                                    <input type="checkbox" id="chk-show-field" checked onchange="drawTeledeltos()" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-indigo-950 bg-slate-950">
+                                    <span class="text-slate-300 font-semibold">Show Orthogonal Field Vectors (\(90^\circ\))</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 border border-indigo-950/60 p-2.5 rounded-xl text-[10px] font-mono leading-normal">
+                            <div class="flex justify-between"><span>Probe Coordinates:</span> <span id="lbl-probe-coords" class="font-bold text-slate-400">X: 150, Y: 150</span></div>
+                            <div class="flex justify-between"><span>Reference Supply:</span> <span class="font-bold text-slate-500">6.0 V DC Cell</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Classic Equipotential Configurations -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-950 pb-2 text-indigo-200">3. Equipotential Geometries Reference</h2>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                Examine the following vector maps illustrating classic electrostatic field profiles. Notice that field vectors (blue arrows) leave conductors perpendicularly and always slice through corresponding contour traces (red lines) at exactly right angles.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 pt-2">
+                <!-- Radial Point Charge -->
+                <div class="bg-slate-900/40 border border-indigo-950/40 p-4 rounded-2xl flex flex-col items-center">
+                    <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-3">Radial Point Charge (+Q)</span>
+                    <svg viewBox="0 0 160 160" class="w-full max-w-[140px] h-auto overflow-visible">
+                        <defs>
+                            <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#818cf8" />
+                            </marker>
+                        </defs>
+                        <!-- Equipotentials (Red Circles) -->
+                        <circle cx="80" cy="80" r="25" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+                        <circle cx="80" cy="80" r="45" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+                        <circle cx="80" cy="80" r="65" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+                        <!-- Field Lines (Blue arrows) -->
+                        <line x1="80" y1="80" x2="145" y2="80" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+                        <line x1="80" y1="80" x2="15" y2="80" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+                        <line x1="80" y1="80" x2="80" y2="145" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+                        <line x1="80" y1="80" x2="80" y2="15" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+                        <line x1="80" y1="80" x2="126" y2="126" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+                        <line x1="80" y1="80" x2="34" y2="34" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+                        <line x1="80" y1="80" x2="34" y2="126" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+                        <line x1="80" y1="80" x2="126" y2="34" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow-blue)" />
+                        <!-- Core Charge -->
+                        <circle cx="80" cy="80" r="11" fill="#ea580c" />
+                        <text x="80" y="81" fill="#ffffff" font-weight="bold" font-size="11" text-anchor="middle" dominant-baseline="middle">+</text>
+                    </svg>
+                </div>
+
+                <!-- Coaxial Shield System -->
+                <div class="bg-slate-900/40 border border-indigo-950/40 p-4 rounded-2xl flex flex-col items-center">
+                    <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-3">Co-axial Conductor lead</span>
+                    <svg viewBox="0 0 160 160" class="w-full max-w-[140px] h-auto overflow-visible">
+                        <!-- Outer Shield ring -->
+                        <circle cx="80" cy="80" r="70" fill="none" stroke="#64748b" stroke-width="5"/>
+                        <!-- Equipotentials -->
+                        <circle cx="80" cy="80" r="35" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+                        <circle cx="80" cy="80" r="52" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+                        <!-- Radial Field Lines pointing outward -->
+                        <line x1="80" y1="80" x2="125" y2="80" stroke="#818cf8" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+                        <line x1="80" y1="80" x2="35" y2="80" stroke="#818cf8" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+                        <line x1="80" y1="80" x2="80" y2="125" stroke="#818cf8" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+                        <line x1="80" y1="80" x2="80" y2="35" stroke="#818cf8" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+                        <line x1="80" y1="80" x2="112" y2="112" stroke="#818cf8" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+                        <line x1="80" y1="80" x2="48" y2="48" stroke="#818cf8" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+                        <!-- Inner conductor -->
+                        <circle cx="80" cy="80" r="16" fill="#334155" stroke="#475569" stroke-width="1"/>
+                        <text x="80" y="81" fill="#f8fafc" font-size="8" font-family="monospace" text-anchor="middle">Inner</text>
+                    </svg>
+                </div>
+
+                <!-- Point Charge to Plate -->
+                <div class="bg-slate-900/40 border border-indigo-950/40 p-4 rounded-2xl flex flex-col items-center">
+                    <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-3">Charge &amp; Metal Plate</span>
+                    <svg viewBox="0 0 160 160" class="w-full max-w-[140px] h-auto overflow-visible">
+                        <!-- Charged earthed plate at bottom -->
+                        <rect x="10" y="140" width="140" height="6" fill="#475569" rx="2"/>
+                        <!-- Positive charge at top center -->
+                        <circle cx="80" cy="35" r="11" fill="#ea580c"/>
+                        <text x="80" y="36" fill="#ffffff" font-weight="bold" font-size="11" text-anchor="middle" dominant-baseline="middle">+</text>
+                        <!-- Equipotentials cutting perpendicular -->
+                        <path d="M 50 40 Q 80 55 110 40" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+                        <path d="M 35 70 Q 80 95 125 70" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+                        <path d="M 20 105 Q 80 128 140 105" fill="none" stroke="#ef4444" stroke-width="1" stroke-dasharray="2,2"/>
+                        <!-- Curved field lines meeting plate at 90 degrees -->
+                        <path d="M 80 46 L 80 140" fill="none" stroke="#818cf8" stroke-width="1.2" marker-end="url(#arrow-blue)"/>
+                        <path d="M 72 43 C 55 60 50 110 50 140" fill="none" stroke="#818cf8" stroke-width="1.2"/>
+                        <path d="M 88 43 C 105 60 110 110 110 140" fill="none" stroke="#818cf8" stroke-width="1.2"/>
+                        <path d="M 69 35 C 20 50 20 120 20 140" fill="none" stroke="#818cf8" stroke-width="1.2"/>
+                        <path d="M 91 35 C 140 50 140 120 140 140" fill="none" stroke="#818cf8" stroke-width="1.2"/>
+                    </svg>
+                </div>
+
+                <!-- Field Concentration around Spike -->
+                <div class="bg-slate-900/40 border border-indigo-950/40 p-4 rounded-2xl flex flex-col items-center sm:col-span-2 md:col-span-3">
+                    <span class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-2">Field Concentration around a Sharp Conducting Spike</span>
+                    <svg viewBox="0 0 320 140" class="w-full max-w-[280px] h-auto overflow-visible">
+                        <!-- Spiked bottom plate -->
+                        <path d="M 20 125 L 140 125 L 160 65 L 180 125 L 300 125" fill="none" stroke="#64748b" stroke-width="4" stroke-linejoin="bevel"/>
+                        <!-- Top uniform plate at high positive potential -->
+                        <rect x="20" y="15" width="280" height="6" fill="#ef4444" rx="2"/>
+                        <!-- Converged field lines at the tip demonstrating electrostatic tip concentrations -->
+                        <line x1="160" y1="21" x2="160" y2="65" stroke="#818cf8" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+                        <path d="M 140 21 C 140 45 152 58 160 65" fill="none" stroke="#818cf8" stroke-width="1.5"/>
+                        <path d="M 180 21 C 180 45 168 58 160 65" fill="none" stroke="#818cf8" stroke-width="1.5"/>
+                        <path d="M 110 21 C 110 50 110 100 100 125" fill="none" stroke="#818cf8" stroke-width="1.2"/>
+                        <path d="M 210 21 C 200 50 200 100 210 125" fill="none" stroke="#818cf8" stroke-width="1.2"/>
+                        <!-- Equipotentials compressing near the sharp tip -->
+                        <path d="M 20 35 L 300 35" fill="none" stroke="#ef4444" stroke-width="0.75" stroke-dasharray="2,2"/>
+                        <path d="M 20 60 L 130 60 C 140 55 145 45 160 45 C 175 45 180 55 190 60 L 300 60" fill="none" stroke="#ef4444" stroke-width="0.75" stroke-dasharray="2,2"/>
+                        <path d="M 20 90 L 135 90 C 145 80 152 70 160 70 C 168 70 175 80 185 90 L 300 90" fill="none" stroke="#ef4444" stroke-width="0.75" stroke-dasharray="2,2"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Solved Slide Examples -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-indigo-950 pb-2 text-indigo-200">4. Solved Slide Examples</h2>
+
+            <!-- Task 1: Vertical Equilibrium -->
+            <div class="bg-slate-900/40 p-6 rounded-xl border border-indigo-950 shadow-sm space-y-3">
+                <span class="bg-indigo-950 text-indigo-300 text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Slide Task 1: Suspension Equilibrium</span>
+                <p class="text-sm text-slate-200 font-semibold mt-2">
+                    Question: Two charged plastic balls in a vertical test tube are in equilibrium a distance \(d\) apart. If the charge on each ball is doubled, show that the distance becomes \(2d\).
+                </p>
+                <div class="derivation-block text-xs space-y-3 font-serif text-slate-300">
+                    <p class="font-bold font-sans text-indigo-300 text-sm">Step-by-step Solution:</p>
+                    <p><b>Step 1: Identify equilibrium forces</b><br>
+                    At static equilibrium inside the vertical test tube, the electrostatic repelling force \(F_E\) exactly offsets the downward weight of the top ball \(F_g = mg\):
+                    \[F_E = mg \implies k \frac{q_1 q_2}{d^2} = mg\]
+                    Since the mass and local gravitational acceleration are constant, the required electrostatic force is also constant:
+                    \[\frac{q_1 q_2}{d^2} = \text{constant}\]</p>
+                    
+                    <p><b>Step 2: Double the charges</b><br>
+                    If the charges on both balls double (\(q_1' = 2q_1\) and \(q_2' = 2q_2\)), the new separation distance \(d'\) must maintain this electrostatic force balance:
+                    \[k \frac{(2q_1)(2q_2)}{(d')^2} = mg \implies 4 \cdot \left(k \frac{q_1 q_2}{(d')^2}\right) = k \frac{q_1 q_2}{d^2}\]</p>
+
+                    <p><b>Step 3: Simplify to isolate new distance \(d'\)</b><br>
+                    Cancel the constants \(k\), \(q_1\), and \(q_2\) from both sides of the relation:
+                    \[\frac{4}{(d')^2} = \frac{1}{d^2} \implies (d')^2 = 4d^2\]
+                    Taking the square root of both sides gives:
+                    \[d' = 2d \quad \mathbf{\text{[Q.E.D.]}}\]</p>
+                </div>
+            </div>
+
+            <!-- Task 2: Kinetic Energy Acceleration -->
+            <div class="bg-slate-900/40 p-6 rounded-xl border border-indigo-950 shadow-sm space-y-3">
+                <span class="bg-indigo-950 text-indigo-300 text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Slide Task 2: Accelerated Charge between Plates</span>
+                <p class="text-sm text-slate-200 font-semibold mt-2">
+                    Question: A charged particle \(P\) is accelerated from rest between two parallel metal plates \(X\) and \(Y\) separated by distance \(d\). The kinetic energy of \(P\) when it reaches plate \(Y\) is \(K\). The charge on \(P\) is \(e\). Derive the electric field strength \(E\) between the plates.
+                </p>
+                <div class="derivation-block text-xs space-y-3 font-serif text-slate-300">
+                    <p class="font-bold font-sans text-indigo-300 text-sm">Step-by-step Solution:</p>
+                    <p><b>Step 1: Apply the Work-Energy Theorem</b><br>
+                    The work done by the uniform electric field \(W\) in moving the charge from rest to Plate \(Y\) is converted entirely into kinetic energy \(K\):
+                    \[W = K\]</p>
+                    
+                    <p><b>Step 2: Define work in terms of force and distance</b><br>
+                    In a uniform field, the electrostatic force is constant, given by \(F = eE\). Thus, work done over plate gap \(d\) is:
+                    \[W = F \cdot d = eEd\]</p>
+
+                    <p><b>Step 3: Solve for Electric Field strength \(E\)</b><br>
+                    Equating the work expression to kinetic energy gives:
+                    \[eEd = K \implies E = \frac{K}{ed} \quad \mathbf{\text{[Q.E.D.]}}\]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Calculation Challenges -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-indigo-300 pt-8 border-t border-indigo-950">Interactive Student Challenges</h2>
+
+            <!-- Challenge 1 -->
+            <div class="bg-slate-900/40 p-8 rounded-2xl shadow-md border border-indigo-950">
+                <div class="flex items-start justify-between mb-4 border-b border-indigo-950 pb-3">
+                    <h3 class="text-xl font-bold text-indigo-300">Challenge 1: Parallel Plate Stored Charge</h3>
+                    <span class="text-slate-500 font-mono text-sm">[Practice Problem 1]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed text-slate-300">
+                    A student sets up two parallel metal plates in air with an effective surface area of \(A = 450\text{ cm}^2\) separated by a gap of \(d = 1.8\text{ cm}\). 
+                    A potential difference of \(V = 3.6\text{ kV}\) is applied across the plates.
+                    Calculate the total electrostatic charge \(Q\) stored on the positive plate in Nanocoulombs (nC). (Permittivity of air \(\varepsilon \approx \varepsilon_0 = 8.854 \times 10^{-12} \text{ F m}^{-1}\)).
+                </p>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm text-slate-200">Determine stored charge \(Q\) in nC (to 2 decimal places):</p>
+                        <div class="flex gap-3 items-center mt-1 text-slate-300">
+                            <input type="number" id="c1-input" class="p-2 bg-slate-950 border border-indigo-950 rounded-lg w-48 outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-slate-200" placeholder="Enter charge Q" step="0.01">
+                            <span class="text-slate-400 text-sm">nC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <button onclick="checkChallenge1()" class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-indigo-700 transition shadow">Check Answer</button>
+                    <button onclick="toggleSolution('sol-c1')" class="bg-slate-800 text-slate-200 px-6 py-2.5 rounded-lg font-bold hover:bg-slate-700 transition">Show Full Solution</button>
+                </div>
+                <p id="msg-challenge-1" class="mt-4 font-medium"></p>
+                
+                <!-- Solution Block 1 -->
+                <div id="sol-c1" class="hidden mt-4 p-6 bg-slate-900 border-l-4 border-indigo-500 rounded-xl text-sm space-y-4 text-slate-300">
+                    <strong class="text-slate-200 font-bold">Step-by-step Solution:</strong>
+                    <p><b>Step 1: Convert units to standard SI values</b><br>
+                    * Area \(A = 450\text{ cm}^2 = 450 \times 10^{-4}\text{ m}^2 = 0.045\text{ m}^2\)<br>
+                    * Separation \(d = 1.8\text{ cm} = 0.018\text{ m}\)<br>
+                    * Voltage \(V = 3.6\text{ kV} = 3600\text{ V}\)</p>
+                    
+                    <p><b>Step 2: Apply the parallel plate capacitance charge formula</b><br>
+                    \[Q = \frac{\varepsilon_0 V A}{d}\]<br>
+                    Substitute the values:<br>
+                    \[Q = \frac{(8.854 \times 10^{-12} \text{ F m}^{-1}) \times (3600\text{ V}) \times (0.045\text{ m}^2)}{0.018\text{ m}}\]<br>
+                    \[Q = \frac{1.43435 \times 10^{-9}}{0.018} = 7.9686 \times 10^{-8} \text{ C}\]</p>
+
+                    <p><b>Step 3: Convert to Nanocoulombs (nC)</b><br>
+                    \[Q = 79.686 \times 10^{-9} \text{ C} \approx \mathbf{79.69\text{ nC}}\]</p>
+                </div>
+            </div>
+
+            <!-- Challenge 2 -->
+            <div class="bg-slate-900/40 p-8 rounded-2xl shadow-md border border-indigo-950">
+                <div class="flex items-start justify-between mb-4 border-b border-indigo-950 pb-3">
+                    <h3 class="text-xl font-bold text-indigo-300">Challenge 2: Potential Gradient Slope</h3>
+                    <span class="text-slate-500 font-mono text-sm">[Practice Problem 2]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed text-slate-300">
+                    A uniform electric field of magnitude \(E = 200\text{ N C}^{-1}\) is maintained between parallel plates separated by \(6.0\text{ cm}\). 
+                    As shown in Slide Diagram (b), the \(0\text{ V}\) plate is on the left and the potential increases linearly to \(12\text{ V}\) on the right.
+                    Calculate the **electric potential gradient** \(\frac{\Delta V}{\Delta x}\) in Volts per meter (\(\text{V m}^{-1}\)).
+                </p>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm text-slate-200">Determine potential gradient in \(\text{V m}^{-1}\):</p>
+                        <div class="flex gap-3 items-center mt-1">
+                            <input type="number" id="c2-input" class="p-2.5 border border-indigo-950 rounded-lg w-52 outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-slate-200 bg-slate-950" placeholder="Enter gradient value" step="1">
+                            <span class="text-slate-500 text-sm">V m⁻¹</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <button onclick="checkChallenge2()" class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-indigo-700 transition shadow">Check Answer</button>
+                    <button onclick="toggleSolution('sol-c2')" class="bg-slate-800 text-slate-200 px-6 py-2.5 rounded-lg font-bold hover:bg-slate-700 transition">Show Full Solution</button>
+                </div>
+                <p id="msg-challenge-2" class="mt-4 font-medium"></p>
+                
+                <!-- Solution Block 2 -->
+                <div id="sol-c2" class="hidden mt-4 p-6 bg-slate-900 border-l-4 border-indigo-500 rounded-xl text-sm space-y-4 text-slate-300">
+                    <strong class="text-slate-200 font-bold">Step-by-step Solution:</strong>
+                    <p>
+                    <b>Step 1: Review definition of potential gradient</b><br>
+                    The potential gradient is defined as the change in potential divided by the change in distance:
+                    \[\text{Gradient} = \frac{\Delta V}{\Delta x}\]
+                    </p>
+                    <p>
+                    <b>Step 2: Read values from Diagram (b)</b><br>
+                    * Potential increases from \(0\text{ V}\) to \(12\text{ V}\), so \(\Delta V = 12\text{ V}\).<br>
+                    * The separation is \(6.0\text{ cm} = 0.060\text{ m}\).
+                    </p>
+                    <p>
+                    <b>Step 3: Calculate the quotient</b><br>
+                    \[\frac{\Delta V}{\Delta x} = \frac{12\text{ V}}{0.060\text{ m}} = \mathbf{200\text{ V m}^{-1}}\]
+                    Notice that the potential gradient is numerically identical to the electric field strength \(E = 200\text{ N C}^{-1}\). This proves that \(\text{N C}^{-1}\) and \(\text{V m}^{-1}\) are equivalent units!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Challenge 3 -->
+            <div class="bg-slate-900/40 p-8 rounded-2xl shadow-md border border-indigo-950">
+                <div class="flex items-start justify-between mb-4 border-b border-indigo-950 pb-3">
+                    <h3 class="text-xl font-bold text-indigo-300">Challenge 3: Work Done Moving a Charge</h3>
+                    <span class="text-slate-500 font-mono text-sm">[Practice Problem 3]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed text-slate-300">
+                    A small dust particle carrying a positive charge of \(q = +4.5\text{ }\mu\text{C}\) is moved directly from the \(0\text{ V}\) plate to the high-potential \(+12.0\text{ V}\) plate in a uniform electric field. 
+                    Calculate the work done on the charge by an external agent against the electrostatic field in **microjoules (\(\mu\)J)**.
+                </p>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm text-slate-200">Determine work done in \(\mu\text{J}\):</p>
+                        <div class="flex gap-3 items-center mt-1">
+                            <input type="number" id="c3-input" class="p-2.5 border border-indigo-950 rounded-lg w-52 outline-none focus:ring-2 focus:ring-indigo-500 font-mono text-slate-200 bg-slate-950" placeholder="Enter work done value" step="0.1">
+                            <span class="text-slate-500 text-sm">\(\mu\)J</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <button onclick="checkChallenge3()" class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-indigo-700 transition shadow">Check Answer</button>
+                    <button onclick="toggleSolution('sol-c3')" class="bg-slate-800 text-slate-200 px-6 py-2.5 rounded-lg font-bold hover:bg-slate-700 transition">Show Full Solution</button>
+                </div>
+                <p id="msg-challenge-3" class="mt-4 font-medium"></p>
+                
+                <!-- Solution Block 3 -->
+                <div id="sol-c3" class="hidden mt-4 p-6 bg-slate-900 border-l-4 border-indigo-500 rounded-xl text-sm space-y-4 text-slate-300">
+                    <strong class="text-slate-200 font-bold">Step-by-step Solution:</strong>
+                    <p>
+                    <b>Step 1: Write down the work-potential equation</b><br>
+                    By definition, the electric potential difference \(\Delta V\) is the work done per unit charge:
+                    \[\Delta V = \frac{W}{q} \implies W = q \cdot \Delta V\]
+                    </p>
+                    <p>
+                    <b>Step 2: Substitute the known parameters</b><br>
+                    * Charge \(q = 4.5\text{ }\mu\text{C}\)<br>
+                    * Potential Difference \(\Delta V = 12.0\text{ V} - 0\text{ V} = 12.0\text{ V}\)
+                    </p>
+                    <p>
+                    <b>Step 3: Solve directly for work in microjoules (\(\mu\)J)</b><br>
+                    Because charge is already in micro-units (\(10^{-6}\)), keeping the metric prefix allows us to calculate:
+                    \[W = (4.5\text{ }\mu\text{C}) \times (12.0\text{ V}) = \mathbf{54.0\text{ }\mu\text{J}}\]
+                    Thus, exactly \(54\text{ }\mu\text{J}\) of external work must be expended to push the positive charge "upstream" against the field line direction towards the positive plate.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice Exam Section -->
+        <section class="space-y-8 bg-slate-900/40 p-8 rounded-3xl border border-indigo-950 shadow-sm">
+            <div class="border-b border-indigo-950 pb-4">
+                <h2 class="text-3xl font-bold text-indigo-200">Conceptual Exam practice</h2>
+                <p class="text-sm text-slate-400 mt-1">
+                    Self-grading questions derived from the conceptual problems in the slide presentation file. 
+                </p>
+            </div>
+            
+            <div id="quiz-container" class="space-y-8">
+                <!-- MCQ 1 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-start gap-4">
+                        <p class="font-bold text-base text-slate-300">1. A small positive test charge is placed at point P near two unequal charges (+ and -). Which statement best represents the direction of the electrostatic force acting on it?</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button onclick="checkMCQ(1, 'A', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-1 text-xs text-slate-300">A: Points vertically upward along the equipotential curve line.</button>
+                        <button onclick="checkMCQ(1, 'B', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-1 text-xs text-slate-300">B: Points perpendicularly outward from the equipotential contour toward the negative pole.</button>
+                        <button onclick="checkMCQ(1, 'C', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-1 text-xs text-slate-300">C: Points in circular loops parallel to the outer surface boundaries.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-xs p-3 rounded-lg"></p>
+                </div>
+
+                <!-- MCQ 2 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-start gap-4">
+                        <p class="font-bold text-base text-slate-300">2. A positive test charge is moved from point P to Q along three different paths (X, Y, or Z). Which path requires the greatest amount of work?</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button onclick="checkMCQ(2, 'A', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-2 text-xs text-slate-300">A: Path Z, because its geometric length is the longest.</button>
+                        <button onclick="checkMCQ(2, 'B', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-2 text-xs text-slate-300">B: Path Y, because it crosses more perpendicular fields directly.</button>
+                        <button onclick="checkMCQ(2, 'C', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-2 text-xs text-slate-300">C: The work done is identical for all three paths.</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-xs p-3 rounded-lg"></p>
+                </div>
+
+                <!-- MCQ 3 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-start gap-4">
+                        <p class="font-bold text-base text-slate-300">3. Why is no net work done when a charged particle moves along an equipotential line?</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button onclick="checkMCQ(3, 'A', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-3 text-xs text-slate-300">A: Because the electric field strength along an equipotential is zero.</button>
+                        <button onclick="checkMCQ(3, 'B', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-3 text-xs text-slate-300">B: Because the potential difference is zero (\(\Delta V = 0\)), and work depends only on the change in potential (\(W = q\Delta V\)).</button>
+                        <button onclick="checkMCQ(3, 'C', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-3 text-xs text-slate-300">C: Because gravity offsets the electrostatic forces on the charge carrier.</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-xs p-3 rounded-lg"></p>
+                </div>
+
+                <!-- MCQ 4 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-start gap-4">
+                        <p class="font-bold text-base text-slate-300">4. Equipotentital surfaces are mapped around a single positive point charge. What is the spatial distribution of these surfaces for equal voltage steps?</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button onclick="checkMCQ(4, 'A', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-4 text-xs text-slate-300">A: Concentric circles that are equally spaced radially.</button>
+                        <button onclick="checkMCQ(4, 'B', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-4 text-xs text-slate-300">B: Concentric circles that become increasingly compressed as you move outward.</button>
+                        <button onclick="checkMCQ(4, 'C', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-4 text-xs text-slate-300">C: Concentric circles that grow further apart as you move further away from the charge.</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-xs p-3 rounded-lg"></p>
+                </div>
+
+                <!-- MCQ 5 -->
+                <div class="space-y-3">
+                    <div class="flex justify-between items-start gap-4">
+                        <p class="font-bold text-base text-slate-300">5. Which of the following correctly describes the nature of electric potential and electric field strength?</p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button onclick="checkMCQ(5, 'A', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-5 text-xs text-slate-300">A: Potential is a Vector; Field Strength is a Scalar.</button>
+                        <button onclick="checkMCQ(5, 'B', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-5 text-xs text-slate-300">B: Potential is a Scalar; Field Strength is a Vector.</button>
+                        <button onclick="checkMCQ(5, 'C', this)" class="p-3.5 text-left bg-slate-900 border border-indigo-950 rounded-xl hover:bg-indigo-950 transition quiz-opt-5 text-xs text-slate-300">C: Both quantities are vectors.</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-xs p-3 rounded-lg"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-indigo-300 py-12 px-6 text-center text-xs border-t border-indigo-950">
+        <p>&copy; 2026 Parallel Plates &amp; Electric Potential Physics Module.</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DYNAMIC PHYSICS ENGINE SCRIPTS
+        // ==========================================
+
+        // --- BACKGROUND field-warp-svg GRID ANIMATION ---
+        function initFieldWarpGrid() {
+            const svg = document.getElementById('field-warp-svg');
+            const path = document.getElementById('warp-grid');
+            if (!svg || !path) return;
+
+            let d = "";
+            const width = 600;
+            const height = 150;
+            const steps = 15;
+
+            // Horizontal lines
+            for (let y = 0; y <= height; y += steps) {
+                d += `M 0,${y} `;
+                for (let x = 0; x <= width; x += 10) {
+                    // Warp equation around charge coordinates at (300, 75)
+                    const dx = x - 300;
+                    const dy = y - 75;
+                    const dist = Math.sqrt(dx*dx + dy*dy) + 10;
+                    const warp = 300 / dist; // Warp scale
+                    
+                    const wy = y + (dy / dist) * warp * 4;
+                    d += `L ${x},${wy} `;
+                }
+            }
+
+            // Vertical lines
+            for (let x = 0; x <= width; x += steps * 2) {
+                d += `M ${x},0 `;
+                for (let y = 0; y <= height; y += 5) {
+                    const dx = x - 300;
+                    const dy = y - 75;
+                    const dist = Math.sqrt(dx*dx + dy*dy) + 10;
+                    const warp = 300 / dist;
+                    
+                    const wx = x + (dx / dist) * warp * 4;
+                    d += `L ${wx},${y} `;
+                }
+            }
+
+            path.setAttribute('d', d);
+        }
+
+        // --- SIMULATION A: TELEDELTOS 2D EQUIPOTENTIAL MAPPING ---
+        const canvasTel = document.getElementById('canvas-teledeltos');
+        const ctxTel = canvasTel ? canvasTel.getContext('2d') : null;
+
+        let probeX = 150;
+        let probeY = 150;
+        let draggingProbe = false;
+        let teledeltosArrangement = 'plates'; // 'plates', 'point-ring', 'dipole'
+
+        function setTeledeltosArrangement(type) {
+            teledeltosArrangement = type;
+            // Reset probe coordinates to core zone
+            probeX = 150;
+            probeY = 150;
+
+            const buttons = {
+                'plates': document.getElementById('btn-arr-plates'),
+                'point-ring': document.getElementById('btn-arr-ring'),
+                'dipole': document.getElementById('btn-arr-dipole')
+            };
+
+            for (const key in buttons) {
+                if (buttons[key]) {
+                    if (key === type) {
+                        buttons[key].className = "py-1.5 px-3 text-left rounded-lg bg-indigo-600 text-white font-bold border border-indigo-500/30 transition";
+                    } else {
+                        buttons[key].className = "py-1.5 px-3 text-left rounded-lg bg-slate-950 hover:bg-slate-900 text-slate-400 border border-indigo-950/30 transition";
+                    }
+                }
+            }
+
+            drawTeledeltos();
+        }
+
+        function getPotentialAt(x, y, w, h) {
+            // Evaluates local electrical potential (0V to 6V scale) based on physical geometries
+            if (teledeltosArrangement === 'plates') {
+                const margin = 50;
+                const plateW = w - margin * 2;
+                if (x < margin) return 0;
+                if (x > w - margin) return 6;
+                const progress = (x - margin) / plateW;
+                return progress * 6;
+            } 
+            else if (teledeltosArrangement === 'point-ring') {
+                const cx = w / 2;
+                const cy = h / 2;
+                const r = Math.sqrt((x - cx)*(x - cx) + (y - cy)*(y - cy));
+                const innerR = 12;
+                const outerR = 110;
+
+                if (r <= innerR) return 6;
+                if (r >= outerR) return 0;
+                // Coaxial logarithm potential drop formula
+                return 6 * (1 - Math.log(r / innerR) / Math.log(outerR / innerR));
+            } 
+            else if (teledeltosArrangement === 'dipole') {
+                const x1 = w / 2 - 80;
+                const y1 = h / 2;
+                const x2 = w / 2 + 80;
+                const y2 = h / 2;
+
+                const r1 = Math.sqrt((x - x1)*(x - x1) + (y - y1)*(y - y1)) + 5;
+                const r2 = Math.sqrt((x - x2)*(x - x2) + (y - y2)*(y - y2)) + 5;
+
+                // Simple two-point potential formulation
+                const pot = (3 / r1) - (3 / r2);
+                // Map and clip to beautiful 0 to 6V voltmeter display bounds
+                const normalized = (pot + 0.3) / 0.6; // shift and scale
+                return Math.max(0, Math.min(6, normalized * 6));
+            }
+            return 3;
+        }
+
+        function drawTeledeltos() {
+            if (!ctxTel) return;
+
+            const w = canvasTel.parentElement.clientWidth;
+            const h = 300;
+            if (canvasTel.width !== w || canvasTel.height !== h) {
+                canvasTel.width = w;
+                canvasTel.height = h;
+            }
+
+            ctxTel.clearRect(0, 0, w, h);
+
+            // 1. Draw Teledeltos resistive graphite carbon paper background
+            ctxTel.fillStyle = '#090d16';
+            ctxTel.fillRect(0, 0, w, h);
+
+            // 2. Highlight Orthogonal Field lines
+            const showField = document.getElementById('chk-show-field').checked;
+            if (showField) {
+                ctxTel.strokeStyle = 'rgba(99, 102, 241, 0.15)';
+                ctxTel.lineWidth = 1;
+
+                if (teledeltosArrangement === 'plates') {
+                    // Straight horizontal vectors
+                    for (let cy = 30; cy < h; cy += 24) {
+                        ctxTel.beginPath();
+                        ctxTel.moveTo(50, cy);
+                        ctxTel.lineTo(w - 50, cy);
+                        ctxTel.stroke();
+
+                        // Add vector direction markers pointing rightwards
+                        ctxTel.fillStyle = 'rgba(99, 102, 241, 0.4)';
+                        ctxTel.beginPath();
+                        ctxTel.moveTo(w/2, cy - 3);
+                        ctxTel.lineTo(w/2 + 6, cy);
+                        ctxTel.lineTo(w/2, cy + 3);
+                        ctxTel.fill();
+                    }
+                } 
+                else if (teledeltosArrangement === 'point-ring') {
+                    // Radial lines slicing outwards from center pin
+                    const cx = w / 2;
+                    const cy = h / 2;
+                    for (let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
+                        ctxTel.beginPath();
+                        ctxTel.moveTo(cx + Math.cos(a)*12, cy + Math.sin(a)*12);
+                        ctxTel.lineTo(cx + Math.cos(a)*110, cy + Math.sin(a)*110);
+                        ctxTel.stroke();
+
+                        // Vector directional pointers
+                        const mx = cx + Math.cos(a)*60;
+                        const my = cy + Math.sin(a)*60;
+                        ctxTel.save();
+                        ctxTel.translate(mx, my);
+                        ctxTel.rotate(a);
+                        ctxTel.fillStyle = 'rgba(99, 102, 241, 0.4)';
+                        ctxTel.beginPath();
+                        ctxTel.moveTo(-3, -3);
+                        ctxTel.lineTo(3, 0);
+                        ctxTel.lineTo(-3, 3);
+                        ctxTel.fill();
+                        ctxTel.restore();
+                    }
+                } 
+                else if (teledeltosArrangement === 'dipole') {
+                    const x1 = w / 2 - 80;
+                    const y1 = h / 2;
+                    const x2 = w / 2 + 80;
+                    const y2 = h / 2;
+
+                    ctxTel.strokeStyle = 'rgba(99, 102, 241, 0.12)';
+                    // Curved dipole field contours passing from left (+) to right (-)
+                    for (let step = -4; step <= 4; step++) {
+                        const factor = step * 35;
+                        ctxTel.beginPath();
+                        ctxTel.moveTo(x1, y1);
+                        ctxTel.bezierCurveTo(w/2 - 40, h/2 + factor, w/2 + 40, h/2 + factor, x2, y2);
+                        ctxTel.stroke();
+                    }
+                }
+            }
+
+            // 3. Highlight Labeled Equipotential traces
+            const showEqui = document.getElementById('chk-show-equi').checked;
+            if (showEqui) {
+                if (teledeltosArrangement === 'plates') {
+                    // Vertical contour bars at 1.5V, 3.0V, 4.5V
+                    const steps = [1.5, 3.0, 4.5];
+                    steps.forEach(v => {
+                        const plateW = w - 100;
+                        const x = 50 + (v / 6) * plateW;
+
+                        ctxTel.strokeStyle = '#ef4444';
+                        ctxTel.lineWidth = 1.5;
+                        ctxTel.setLineDash([3, 3]);
+                        ctxTel.beginPath();
+                        ctxTel.moveTo(x, 20);
+                        ctxTel.lineTo(x, h - 20);
+                        ctxTel.stroke();
+                        ctxTel.setLineDash([]);
+
+                        ctxTel.fillStyle = '#ef4444';
+                        ctxTel.font = 'bold 8px monospace';
+                        ctxTel.fillText(`${v.toFixed(1)} V`, x - 12, 16);
+                    });
+                } 
+                else if (teledeltosArrangement === 'point-ring') {
+                    // Concentric circles at 1.5V, 3.0V, 4.5V
+                    const steps = [1.5, 3.0, 4.5];
+                    const innerR = 12;
+                    const outerR = 110;
+                    const cx = w / 2;
+                    const cy = h / 2;
+
+                    steps.forEach(v => {
+                        // Invert log drop formula: r = innerR * exp( (1 - V/6) * ln(outerR/innerR) )
+                        const expFactor = (1 - v / 6) * Math.log(outerR / innerR);
+                        const r = innerR * Math.exp(expFactor);
+
+                        ctxTel.strokeStyle = '#ef4444';
+                        ctxTel.lineWidth = 1.5;
+                        ctxTel.setLineDash([3, 3]);
+                        ctxTel.beginPath();
+                        ctxTel.arc(cx, cy, r, 0, Math.PI * 2);
+                        ctxTel.stroke();
+                        ctxTel.setLineDash([]);
+
+                        ctxTel.fillStyle = '#ef4444';
+                        ctxTel.font = 'bold 8px monospace';
+                        ctxTel.fillText(`${v.toFixed(1)} V`, cx + r - 8, cy - 6);
+                    });
+                } 
+                else if (teledeltosArrangement === 'dipole') {
+                    // Approximate circles for dipole contours (using simple visual slices)
+                    const cx = w / 2;
+                    const cy = h / 2;
+
+                    ctxTel.strokeStyle = '#ef4444';
+                    ctxTel.lineWidth = 1.2;
+                    ctxTel.setLineDash([3, 3]);
+
+                    // Midline 3.0V equipotential bar
+                    ctxTel.beginPath();
+                    ctxTel.moveTo(cx, 20);
+                    ctxTel.lineTo(cx, h - 20);
+                    ctxTel.stroke();
+
+                    // Left contour (positive zone) and right contour (negative zone)
+                    ctxTel.beginPath(); ctxTel.arc(cx - 50, cy, 38, 0, Math.PI * 2); ctxTel.stroke();
+                    ctxTel.beginPath(); ctxTel.arc(cx + 50, cy, 38, 0, Math.PI * 2); ctxTel.stroke();
+                    ctxTel.setLineDash([]);
+
+                    ctxTel.fillStyle = '#ef4444';
+                    ctxTel.font = 'bold 8px monospace';
+                    ctxTel.fillText("3.0 V", cx - 12, 16);
+                    ctxTel.fillText("4.5 V", cx - 50, cy - 42);
+                    ctxTel.fillText("1.5 V", cx + 32, cy - 42);
+                }
+            }
+
+            // 4. Draw Conducting Copper electrodes
+            if (teledeltosArrangement === 'plates') {
+                // Left Plate (0V / Blue)
+                ctxTel.fillStyle = '#3b82f6';
+                ctxTel.fillRect(40, 20, 10, h - 40);
+                ctxTel.fillStyle = '#ffffff';
+                ctxTel.font = '9px sans-serif';
+                ctxTel.fillText("0 V", 20, h/2);
+
+                // Right Plate (6V / Red)
+                ctxTel.fillStyle = '#ef4444';
+                ctxTel.fillRect(w - 50, 20, 10, h - 40);
+                ctxTel.fillStyle = '#ffffff';
+                ctxTel.fillText("+6 V", w - 35, h/2);
+            } 
+            else if (teledeltosArrangement === 'point-ring') {
+                const cx = w / 2;
+                const cy = h / 2;
+
+                // Center Pin (+6V)
+                ctxTel.fillStyle = '#ef4444';
+                ctxTel.beginPath();
+                ctxTel.arc(cx, cy, 12, 0, Math.PI * 2);
+                ctxTel.fill();
+                ctxTel.fillStyle = '#ffffff';
+                ctxTel.font = 'bold 10px sans-serif';
+                ctxTel.textAlign = 'center';
+                ctxTel.textBaseline = 'middle';
+                ctxTel.fillText("+6V", cx, cy);
+
+                // Outer Ring (0V)
+                ctxTel.strokeStyle = '#3b82f6';
+                ctxTel.lineWidth = 4;
+                ctxTel.beginPath();
+                ctxTel.arc(cx, cy, 110, 0, Math.PI * 2);
+                ctxTel.stroke();
+                ctxTel.fillStyle = '#3b82f6';
+                ctxTel.font = 'bold 9px sans-serif';
+                ctxTel.fillText("0V (EARTH)", cx, cy + 125);
+            } 
+            else if (teledeltosArrangement === 'dipole') {
+                const x1 = w / 2 - 80;
+                const y1 = h / 2;
+                const x2 = w / 2 + 80;
+                const y2 = h / 2;
+
+                ctxTel.fillStyle = '#ef4444';
+                ctxTel.beginPath(); ctxTel.arc(x1, y1, 10, 0, Math.PI * 2); ctxTel.fill();
+                ctxTel.fillStyle = '#ffffff';
+                ctxTel.font = 'bold 10px sans-serif';
+                ctxTel.textAlign = 'center';
+                ctxTel.textBaseline = 'middle';
+                ctxTel.fillText("+", x1, y1);
+
+                ctxTel.fillStyle = '#3b82f6';
+                ctxTel.beginPath(); ctxTel.arc(x2, y2, 10, 0, Math.PI * 2); ctxTel.fill();
+                ctxTel.fillStyle = '#ffffff';
+                ctxTel.fillText("-", x2, y2);
+            }
+
+            // 5. Draw Draggable Voltmeter Probe
+            ctxTel.strokeStyle = '#eab308';
+            ctxTel.lineWidth = 1.5;
+            ctxTel.beginPath();
+            ctxTel.moveTo(probeX, probeY);
+            ctxTel.lineTo(probeX - 30, probeY - 45); // probe handle line
+            ctxTel.stroke();
+
+            // Probe tip dot
+            ctxTel.fillStyle = '#eab308';
+            ctxTel.beginPath();
+            ctxTel.arc(probeX, probeY, 4, 0, Math.PI * 2);
+            ctxTel.fill();
+
+            // Active digital voltmeter readout computation
+            const activeV = getPotentialAt(probeX, probeY, w, h);
+            document.getElementById('voltmeter-val').innerText = activeV.toFixed(2) + " V";
+            document.getElementById('lbl-probe-coords').innerText = `X: ${probeX.toFixed(0)}, Y: ${probeY.toFixed(0)}`;
+        }
+
+        // Mouse/Touch controls for Voltmeter probe dragging
+        function getTeledeltosMousePos(e) {
+            const rect = canvasTel.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * (canvasTel.width / rect.width),
+                y: (clientY - rect.top) * (canvasTel.height / rect.height)
+            };
+        }
+
+        function onProbeStart(e) {
+            const pos = getTeledeltosMousePos(e);
+            const dist = Math.sqrt((pos.x - probeX)*(pos.x - probeX) + (pos.y - probeY)*(pos.y - probeY));
+            if (dist < 20) {
+                draggingProbe = true;
+                e.preventDefault();
+            }
+        }
+
+        function onProbeMove(e) {
+            if (draggingProbe) {
+                const pos = getTeledeltosMousePos(e);
+                probeX = Math.max(15, Math.min(canvasTel.width - 15, pos.x));
+                probeY = Math.max(15, Math.min(canvasTel.height - 15, pos.y));
+                drawTeledeltos();
+                e.preventDefault();
+            }
+        }
+
+        function onProbeEnd() {
+            draggingProbe = false;
+        }
+
+        if (canvasTel) {
+            canvasTel.addEventListener('mousedown', onProbeStart);
+            canvasTel.addEventListener('mousemove', onProbeMove);
+            window.addEventListener('mouseup', onProbeEnd);
+
+            canvasTel.addEventListener('touchstart', onProbeStart, {passive: false});
+            canvasTel.addEventListener('touchmove', onProbeMove, {passive: false});
+            window.addEventListener('touchend', onProbeEnd);
+        }
+
+
+        // --- SIMULATION B: STORED CHARGE & COULOMBMETER LABORATORY ---
+        const canvasPl = document.getElementById('canvas-stored-charge');
+        const ctxPl = canvasPl ? canvasPl.getContext('2d') : null;
+
+        const canvasPlGr = document.getElementById('canvas-plate-graph');
+        const ctxPlGr = canvasPlGr ? canvasPlGr.getContext('2d') : null;
+
+        let plateV = 2500; // Volts
+        let plateA = 300;  // cm²
+        let plateD = 25;   // mm (mapped to slider 2.5cm)
+        let activeGraphTab = 'v'; // 'v', 'a', 'd'
+        let plateRecordedPoints = []; // log structure: {v: kV, a: cm2, d: cm, q: nC}
+
+        function updatePlateParams() {
+            plateV = parseFloat(document.getElementById('slider-plate-v').value);
+            plateA = parseFloat(document.getElementById('slider-plate-a').value);
+            plateD = parseFloat(document.getElementById('slider-plate-d').value);
+
+            document.getElementById('lbl-plate-v').innerText = (plateV / 1000).toFixed(2) + " kV";
+            document.getElementById('lbl-plate-a').innerText = plateA.toFixed(0) + " cm²";
+            document.getElementById('lbl-plate-d').innerText = (plateD / 10).toFixed(1) + " cm";
+
+            // Live metrics update
+            const eps0 = 8.854e-12;
+            const areaM2 = plateA * 1e-4;
+            const separationM = plateD * 1e-3; // in meters (from mm)
+            const calcE = plateV / separationM;
+            const calcQ = (eps0 * plateV * areaM2 / separationM) * 1e9; // nanocoulombs
+
+            document.getElementById('lbl-calc-e').innerText = calcE.toExponential(3) + " V m⁻¹";
+            document.getElementById('lbl-calc-q').innerText = calcQ.toFixed(3) + " nC";
+        }
+
+        function recordPlatePoint() {
+            const eps0 = 8.854e-12;
+            const areaM2 = plateA * 1e-4;
+            const separationM = plateD * 1e-3;
+            const qVal = (eps0 * plateV * areaM2 / separationM) * 1e9; // in nanocoulombs
+
+            plateRecordedPoints.push({
+                v: plateV / 1000, // kV
+                a: plateA,        // cm2
+                d: plateD / 10,   // cm
+                q: qVal           // nC
+            });
+
+            // Sort points according to the active tracking parameter to keep plotted lines straight
+            if (activeGraphTab === 'v') {
+                plateRecordedPoints.sort((a, b) => a.v - b.v);
+            } else if (activeGraphTab === 'a') {
+                plateRecordedPoints.sort((a, b) => a.a - b.a);
+            } else {
+                plateRecordedPoints.sort((a, b) => a.d - b.d);
+            }
+
+            updatePlateTable();
+            drawPlateGraph();
+        }
+
+        function clearPlateData() {
+            plateRecordedPoints = [];
+            updatePlateTable();
+            drawPlateGraph();
+        }
+
+        function updatePlateTable() {
+            const tbody = document.getElementById('table-plate-body');
+            tbody.innerHTML = '';
+
+            if (plateRecordedPoints.length === 0) {
+                tbody.innerHTML = `<tr class="placeholder-plate-row"><td colspan="4" class="py-8 text-slate-500 italic text-center">No recorded points yet. Change values and click "Record Point".</td></tr>`;
+                return;
+            }
+
+            plateRecordedPoints.forEach(pt => {
+                const row = document.createElement('tr');
+                row.className = "hover:bg-indigo-950/20 transition-all border-b border-indigo-950/10";
+                row.innerHTML = `
+                    <td class="py-2 font-bold text-indigo-400">${pt.v.toFixed(2)}</td>
+                    <td class="py-2">${pt.a.toFixed(0)}</td>
+                    <td class="py-2 text-slate-400">${pt.d.toFixed(1)}</td>
+                    <td class="py-2 text-cyan-400 font-semibold">${pt.q.toFixed(3)}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function switchGraphTab(tab) {
+            activeGraphTab = tab;
+            const buttons = {
+                'v': document.getElementById('btn-tab-v'),
+                'a': document.getElementById('btn-tab-a'),
+                'd': document.getElementById('btn-tab-d')
+            };
+
+            for (const key in buttons) {
+                if (buttons[key]) {
+                    if (key === tab) {
+                        buttons[key].className = "px-2 py-1 rounded bg-indigo-600 text-white font-bold transition";
+                    } else {
+                        buttons[key].className = "px-2 py-1 rounded text-slate-400 transition";
+                    }
+                }
+            }
+
+            drawPlateGraph();
+        }
+
+        function drawParallelPlatesApparatus() {
+            if (!ctxPl) return;
+
+            const w = canvasPl.parentElement.clientWidth;
+            if (canvasPl.width !== w) {
+                canvasPl.width = w;
+                canvasPl.height = 290;
+            }
+
+            ctxPl.clearRect(0, 0, canvasPl.width, canvasPl.height);
+
+            const scaleX = canvasPl.width / 2;
+            const centerY = canvasPl.height / 2;
+
+            // Visual separation calculation mapping slider range
+            const visualGap = 20 + (plateD / 50) * 110; 
+
+            // Left Plate (Negative / Grey)
+            const leftPlateX = scaleX - visualGap / 2;
+            ctxPl.fillStyle = '#475569';
+            ctxPl.fillRect(leftPlateX - 8, centerY - 70, 8, 140);
+            ctxPl.strokeStyle = '#334155';
+            ctxPl.lineWidth = 1.5;
+            ctxPl.strokeRect(leftPlateX - 8, centerY - 70, 8, 140);
+
+            // Draw negative charge signs dynamically matching Area scale
+            ctxPl.fillStyle = '#60a5fa';
+            ctxPl.font = 'bold 9px monospace';
+            ctxPl.textAlign = 'center';
+            const numMinus = Math.round(plateA / 70);
+            for (let i = 1; i <= numMinus; i++) {
+                const y = centerY - 70 + (i / (numMinus + 1)) * 140;
+                ctxPl.fillText("-", leftPlateX - 4, y);
+            }
+
+            // Right Plate (Positive / Orange)
+            const rightPlateX = scaleX + visualGap / 2;
+            ctxPl.fillStyle = '#ea580c';
+            ctxPl.fillRect(rightPlateX, centerY - 70, 8, 140);
+            ctxPl.strokeStyle = '#c2410c';
+            ctxPl.lineWidth = 1.5;
+            ctxPl.strokeRect(rightPlateX, centerY - 70, 8, 140);
+
+            // Draw positive charge signs dynamically matching Area scale
+            ctxPl.fillStyle = '#ffffff';
+            ctxPl.font = 'bold 9px monospace';
+            const numPlus = Math.round(plateA / 70);
+            for (let i = 1; i <= numPlus; i++) {
+                const y = centerY - 70 + (i / (numPlus + 1)) * 140;
+                ctxPl.fillText("+", rightPlateX + 4, y);
+            }
+
+            // Draw parallel uniform field lines between plates (equally spaced)
+            ctxPl.strokeStyle = 'rgba(99, 102, 241, 0.4)';
+            ctxPl.lineWidth = 1.5;
+            const numFieldLines = 6;
+            for (let i = 1; i < numFieldLines; i++) {
+                const ly = centerY - 70 + (i / numFieldLines) * 140;
+                ctxPl.beginPath();
+                ctxPl.moveTo(leftPlateX, ly);
+                ctxPl.lineTo(rightPlateX, ly);
+                ctxPl.stroke();
+
+                // Small directional arrowheads
+                ctxPl.fillStyle = 'rgba(99, 102, 241, 0.7)';
+                ctxPl.beginPath();
+                ctxPl.moveTo(scaleX - 3, ly - 3);
+                ctxPl.lineTo(scaleX + 3, ly);
+                ctxPl.lineTo(scaleX - 3, ly + 3);
+                ctxPl.fill();
+            }
+
+            // Draw gold foil deflector electroscope suspended in uniform region
+            const foilBaseX = scaleX;
+            const foilBaseY = centerY - 68;
+            // Deflection angle maps directly to electrostatic field E = V/d
+            const fieldIntensity = plateV / (plateD * 1e-3);
+            const deflectionAngle = Math.min(Math.PI / 4, (fieldIntensity / 5e5) * (Math.PI / 4)); // max 45 degrees
+
+            ctxPl.strokeStyle = '#eab308';
+            ctxPl.lineWidth = 2;
+            ctxPl.beginPath();
+            ctxPl.moveTo(foilBaseX, foilBaseY);
+            ctxPl.lineTo(foilBaseX - Math.sin(deflectionAngle)*50, foilBaseY + Math.cos(deflectionAngle)*50);
+            ctxPl.stroke();
+
+            ctxPl.fillStyle = '#facc15';
+            ctxPl.beginPath();
+            ctxPl.arc(foilBaseX - Math.sin(deflectionAngle)*50, foilBaseY + Math.cos(deflectionAngle)*50, 4.5, 0, Math.PI * 2);
+            ctxPl.fill();
+
+            // Helper dimension labels
+            ctxPl.strokeStyle = '#10b981';
+            ctxPl.lineWidth = 1;
+            ctxPl.beginPath();
+            ctxPl.moveTo(leftPlateX, centerY + 85);
+            ctxPl.lineTo(rightPlateX, centerY + 85);
+            ctxPl.stroke();
+
+            ctxPl.fillStyle = '#10b981';
+            ctxPl.beginPath();
+            ctxPl.moveTo(leftPlateX, centerY + 85); ctxPl.lineTo(leftPlateX + 5, centerY + 82); ctxPl.lineTo(leftPlateX + 5, centerY + 88); ctxPl.fill();
+            ctxPl.beginPath();
+            ctxPl.moveTo(rightPlateX, centerY + 85); ctxPl.lineTo(rightPlateX - 5, centerY + 82); ctxPl.lineTo(rightPlateX - 5, centerY + 88); ctxPl.fill();
+
+            ctxPl.font = 'bold 9px sans-serif';
+            ctxPl.textAlign = 'center';
+            ctxPl.fillText(`d = ${(plateD / 10).toFixed(1)} cm`, scaleX, centerY + 98);
+
+            ctxPl.font = 'bold 8px monospace';
+            ctxPl.fillStyle = '#64748b';
+            ctxPl.fillText("HIGH VOLTAGE DC CELL", scaleX, centerY - 110);
+
+            requestAnimationFrame(drawParallelPlatesApparatus);
+        }
+
+        function drawPlateGraph() {
+            if (!ctxPlGr) return;
+
+            const w = canvasPlGr.parentElement.clientWidth;
+            const h = 200;
+            if (canvasPlGr.width !== w || canvasPlGr.height !== h) {
+                canvasPlGr.width = w;
+                canvasPlGr.height = h;
+            }
+
+            ctxPlGr.clearRect(0, 0, w, h);
+
+            const padLeft = 45;
+            const padBottom = 30;
+            const padRight = 15;
+            const padTop = 15;
+            const pW = w - padLeft - padRight;
+            const pH = h - padTop - padBottom;
+
+            // Draw Coordinate Grid Lines
+            ctxPlGr.strokeStyle = '#111827';
+            ctxPlGr.lineWidth = 1;
+            ctxPlGr.beginPath();
+            ctxPlGr.moveTo(padLeft + pW / 2, padTop);
+            ctxPlGr.lineTo(padLeft + pW / 2, h - padBottom);
+            ctxPlGr.moveTo(padLeft, padTop + pH / 2);
+            ctxPlGr.lineTo(w - padRight, padTop + pH / 2);
+            ctxPlGr.stroke();
+
+            // Draw Coordinate Axes
+            ctxPlGr.strokeStyle = '#334155';
+            ctxPlGr.lineWidth = 1.5;
+            ctxPlGr.beginPath();
+            ctxPlGr.moveTo(padLeft, padTop);
+            ctxPlGr.lineTo(padLeft, h - padBottom);
+            ctxPlGr.lineTo(w - padRight, h - padBottom);
+            ctxPlGr.stroke();
+
+            // Graph setup depending on active proportionalities tab
+            let xLabel = "";
+            let maxX = 5;
+            let maxY = 1.0; // max Q recorded bound
+
+            // Scan recorded log to dynamically scale limits
+            plateRecordedPoints.forEach(pt => {
+                if (pt.q > maxY) maxY = pt.q * 1.15;
+            });
+
+            if (activeGraphTab === 'v') {
+                xLabel = "Applied Voltage V (kV)";
+                maxX = 5.0; // kV max slider range
+            } else if (activeGraphTab === 'a') {
+                xLabel = "Plate Surface Area A (cm²)";
+                maxX = 500; // cm2 max slider range
+            } else {
+                xLabel = "Inverse Gap 1/d (cm⁻¹)";
+                maxX = 1.0; // max inverse distance (1 / 1.0 cm)
+            }
+
+            // Draw theoretical dotted proportionality baseline
+            ctxPlGr.strokeStyle = 'rgba(99, 102, 241, 0.2)';
+            ctxPlGr.lineWidth = 1;
+            ctxPlGr.setLineDash([2, 2]);
+            ctxPlGr.beginPath();
+            ctxPlGr.moveTo(padLeft, h - padBottom);
+            ctxPlGr.lineTo(padLeft + pW, padTop + 10);
+            ctxPlGr.stroke();
+            ctxPlGr.setLineDash([]);
+
+            // Plot recorded laboratory data coordinates
+            ctxPlGr.strokeStyle = '#4f46e5';
+            ctxPlGr.lineWidth = 2;
+            ctxPlGr.beginPath();
+
+            let started = false;
+            plateRecordedPoints.forEach(pt => {
+                let xVal = 0;
+                if (activeGraphTab === 'v') {
+                    xVal = pt.v;
+                } else if (activeGraphTab === 'a') {
+                    xVal = pt.a;
+                } else {
+                    xVal = 1 / pt.d; // 1/d
+                }
+
+                const screenX = padLeft + ((xVal / maxX) * pW);
+                const screenY = (h - padBottom) - ((pt.q / maxY) * pH);
+
+                if (screenX >= padLeft && screenX <= w - padRight && screenY >= padTop && screenY <= h - padBottom) {
+                    if (!started) {
+                        ctxPlGr.moveTo(screenX, screenY);
+                        started = true;
+                    } else {
+                        ctxPlGr.lineTo(screenX, screenY);
+                    }
+                }
+            });
+            ctxPlGr.stroke();
+
+            // Plot markers
+            plateRecordedPoints.forEach(pt => {
+                let xVal = 0;
+                if (activeGraphTab === 'v') {
+                    xVal = pt.v;
+                } else if (activeGraphTab === 'a') {
+                    xVal = pt.a;
+                } else {
+                    xVal = 1 / pt.d;
+                }
+
+                const screenX = padLeft + ((xVal / maxX) * pW);
+                const screenY = (h - padBottom) - ((pt.q / maxY) * pH);
+
+                if (screenX >= padLeft && screenX <= w - padRight && screenY >= padTop && screenY <= h - padBottom) {
+                    ctxPlGr.fillStyle = '#06b6d4';
+                    ctxPlGr.beginPath();
+                    ctxPlGr.arc(screenX, screenY, 4, 0, Math.PI * 2);
+                    ctxPlGr.fill();
+                }
+            });
+
+            // Axis labels & scales annotations
+            ctxPlGr.fillStyle = '#64748b';
+            ctxPlGr.font = '8px monospace';
+            ctxPlGr.textAlign = 'right';
+            ctxPlGr.fillText(maxY.toFixed(2) + " nC", padLeft - 5, padTop + 5);
+            ctxPlGr.fillText("0", padLeft - 5, h - padBottom + 2);
+
+            ctxPlGr.textAlign = 'center';
+            ctxPlGr.fillText(maxX.toFixed(1), w - padRight, h - padBottom + 12);
+
+            ctxPlGr.font = 'bold 8px sans-serif';
+            ctxPlGr.fillStyle = '#94a3b8';
+            ctxPlGr.fillText(xLabel, w / 2 + 15, h - 5);
+
+            ctxPlGr.save();
+            ctxPlGr.translate(12, h / 2 - 5);
+            ctxPlGr.rotate(-Math.PI / 2);
+            ctxPlGr.textAlign = 'center';
+            ctxPlGr.fillText("Stored Charge Q (nC)", 0, 0);
+            ctxPlGr.restore();
+        }
+
+
+        // ==========================================
+        // WORKBOOK DATA CHECKERS
+        // ==========================================
+        function checkChallenge1() {
+            const val = parseFloat(document.getElementById('c1-input').value);
+            const msg = document.getElementById('msg-challenge-1');
+
+            // Q = eps0 * A * V / d
+            // Area = 450e-4 = 0.045
+            // d = 0.018
+            // V = 3600
+            // Q = 8.854e-12 * 0.045 * 3600 / 0.018 = 79.69 nC
+            const correctValue = Math.abs(val - 79.69) < 0.25 || Math.abs(val - 79.7) < 0.25;
+
+            if (correctValue) {
+                msg.textContent = "Correct! [5/5 Marks] Outstanding work! Storing 3.6 kV across this parallel plate capacitor system holds exactly 79.69 nC of electrostatic charge.";
+                msg.className = "mt-4 font-semibold text-green-400 bg-green-950/20 border border-green-900/50 p-3 rounded-lg text-xs";
+            } else {
+                msg.textContent = "Incorrect. Recall the formula Q = (ε0 * V * A) / d. Verify that the area is in standard m² and gap d is in standard meters.";
+                msg.className = "mt-4 font-semibold text-red-400 bg-red-950/20 border border-red-900/50 p-3 rounded-lg text-xs";
+            }
+        }
+
+        function checkChallenge2() {
+            const val = parseFloat(document.getElementById('c2-input').value);
+            const msg = document.getElementById('msg-challenge-2');
+
+            // Grad = V / d = 12 / 0.06 = 200 V/m
+            const correctValue = Math.abs(val - 200) < 5;
+
+            if (correctValue) {
+                msg.textContent = "Correct! [5/5 Marks] The potential gradient is exactly 200 V m⁻¹ (pointing downstream, equivalent to the electric field strength).";
+                msg.className = "mt-4 font-semibold text-green-400 bg-green-950/20 border border-green-900/50 p-3 rounded-lg text-xs";
+            } else {
+                msg.textContent = "Incorrect. Use Grad = ΔV / Δx. Make sure you convert 6.0 cm to 0.060 m before dividing.";
+                msg.className = "mt-4 font-semibold text-red-400 bg-red-950/20 border border-red-900/50 p-3 rounded-lg text-xs";
+            }
+        }
+
+        function checkChallenge3() {
+            const val = parseFloat(document.getElementById('c3-input').value);
+            const msg = document.getElementById('msg-challenge-3');
+
+            // W = q * V = 4.5 * 12 = 54 uJ
+            const correctValue = Math.abs(val - 54.0) < 0.5;
+
+            if (correctValue) {
+                msg.textContent = "Correct! [5/5 Marks] Fantastic! Moving a 4.5 µC charge across a potential gap of 12 V requires precisely 54.0 µJ of external mechanical work.";
+                msg.className = "mt-4 font-semibold text-green-400 bg-green-950/20 border border-green-900/50 p-3 rounded-lg text-xs";
+            } else {
+                msg.textContent = "Incorrect. Apply the equation W = q * ΔV. Ensure you multiply 4.5 µC by 12 V to yield microjoules.";
+                msg.className = "mt-4 font-semibold text-red-400 bg-red-950/20 border border-red-900/50 p-3 rounded-lg text-xs";
+            }
+        }
+
+        // --- PRACTICE EXAM MCQ CONTROLLERS ---
+        const mcqAnswers = {
+            1: 'B',
+            2: 'C',
+            3: 'B',
+            4: 'C',
+            5: 'B'
+        };
+
+        const mcqExplanations = {
+            1: "The electric field vectors are always orthogonal (perpendicular) to the local equipotential lines, pointing downstream from high potential (+) to low potential (-).",
+            2: "Since the electrostatic field is conservative, the work required to move a charge depends only on its initial and final potentials: W = qΔV. It is entirely path-independent.",
+            3: "No work is done because potential is constant (ΔV = 0), and electrostatic work is defined as W = qΔV.",
+            4: "Potential decreases inversely with distance: V ∝ 1/r. This means equal steps in potential (ΔV) require increasingly larger radius increments (Δr).",
+            5: "Potential is a scalar quantity (only representing magnitude/energy state), while Electric Field Strength is a vector quantity (representing magnitude and direction of electrostatic force)."
+        };
+
+        function checkMCQ(qNum, selected, btnEl) {
+            const feedback = document.getElementById("feedback-" + qNum);
+            const buttons = document.querySelectorAll(".quiz-opt-" + qNum);
+            
+            feedback.classList.remove('hidden', 'text-green-400', 'text-red-400', 'bg-green-950/20', 'bg-red-950/20', 'border-green-900/50', 'border-red-900/50');
+            
+            if (selected === mcqAnswers[qNum]) {
+                feedback.innerText = "Correct! " + mcqExplanations[qNum];
+                feedback.classList.add('text-green-400', 'bg-green-950/20', 'border', 'border-green-900/50');
+            } else {
+                feedback.innerText = "Incorrect. The correct answer was option " + mcqAnswers[qNum] + ". " + mcqExplanations[qNum];
+                feedback.classList.add('text-red-400', 'bg-red-950/20', 'border', 'border-red-900/50');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-indigo-500', 'bg-indigo-950/20');
+            });
+            btnEl.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-950/20');
+        }
+
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        // ==========================================
+        // INITIALIZATION SEQUENCE
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            initFieldWarpGrid();
+
+            // Initialize Simulation A
+            setTeledeltosArrangement('plates');
+
+            // Initialize Simulation B
+            updatePlateParams();
+            drawParallelPlatesApparatus();
+            drawPlateGraph();
+        });
+
+        // Dynamic responsive layout updates on window dimension changes
+        window.addEventListener('resize', () => {
+            initFieldWarpGrid();
+            drawTeledeltos();
+            drawPlateGraph();
+        });
+    </script>
+</body>
+</html>
